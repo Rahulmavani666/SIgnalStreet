@@ -352,7 +352,12 @@ export async function runAllTests(): Promise<void> {
   console.log('║   SignalStreet Deduplication Test Suite               ║');
   console.log('╚═══════════════════════════════════════════════════════╝');
 
-  const results = [];
+  const results: Array<{
+    name: string;
+    passed: boolean;
+    message: string;
+    [key: string]: unknown;
+  }> = [];
 
   try {
     // Test 1
